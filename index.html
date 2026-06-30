@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Emmanuel Nwamadi — Full-Stack Engineer based in Lagos, Nigeria. Building scalable web apps, REST APIs, mobile applications, and real-time platforms." />
+  <meta name="keywords" content="Emmanuel Nwamadi, Full Stack Developer, React, Node.js, Python, Firebase, Flutter, Lagos" />
+  <meta name="author" content="Emmanuel Nwamadi" />
+  <title>Emmanuel Nwamadi — Full-Stack Engineer</title>
+
+  <script>
+    const savedTheme = localStorage.getItem('emmanuel-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+    if (!savedTheme && !prefersDark) document.documentElement.classList.remove('dark');
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            night: '#080808',
+            carbon: '#141414',
+            gold: '#facc15',
+            honey: '#f59e0b',
+            cream: '#fafaf8'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui']
+          },
+          animation: {
+            shine: 'shine 9s ease-in-out infinite',
+            floaty: 'floaty 6s ease-in-out infinite',
+            ping2: 'ping 1.8s cubic-bezier(0,0,.2,1) infinite'
+          },
+          keyframes: {
+            shine: { '0%,100%': { opacity: '.3' }, '50%': { opacity: '.8' } },
+            floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="font-display bg-[#fafaf8] text-neutral-950 antialiased selection:bg-gold selection:text-black dark:bg-[#080808] dark:text-white">
+
+  <!-- Background layer -->
+  <div class="site-bg" aria-hidden="true">
+    <div class="grid-glow"></div>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Header -->
+  <header id="top" class="fixed inset-x-0 top-0 z-50 border-b border-black/8 bg-[#fafaf8]/90 backdrop-blur-xl dark:border-white/8 dark:bg-[#080808]/90">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
+      <a href="#top" class="group flex items-center gap-2.5" aria-label="Go to top">
+        <span class="brand-mark">EN</span>
+        <span class="leading-tight">
+          <span class="block text-sm font-black tracking-tight">Emmanuel Nwamadi</span>
+          <span class="block text-[10px] font-bold uppercase tracking-[.22em] text-neutral-500 dark:text-neutral-400">Full-Stack Engineer</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-8 text-xs font-black uppercase tracking-[.18em] text-neutral-600 dark:text-neutral-400 lg:flex">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#stack">Stack</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#process">Process</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme">
+          <i class="fa-solid fa-sun"></i>
+          <span>Theme</span>
+        </button>
+        <a href="#contact" class="btn-primary compact">Hire Me</a>
+      </div>
+
+      <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-xl border border-black/10 bg-white/80 text-black shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-white lg:hidden" aria-label="Open menu">
+        <i class="fa-solid fa-bars text-sm"></i>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden border-t border-black/8 bg-[#fafaf8]/95 px-5 py-4 backdrop-blur-xl dark:border-white/8 dark:bg-[#080808]/95 lg:hidden">
+      <div class="grid gap-1 text-xs font-black uppercase tracking-[.18em] text-neutral-600 dark:text-neutral-400">
+        <a class="mobile-link rounded-xl px-4 py-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#about">About</a>
+        <a class="mobile-link rounded-xl px-4 py-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#stack">Stack</a>
+        <a class="mobile-link rounded-xl px-4 py-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#projects">Projects</a>
+        <a class="mobile-link rounded-xl px-4 py-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#process">Process</a>
+        <a class="mobile-link rounded-xl px-4 py-3 hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#contact">Contact</a>
+        <button id="mobileThemeToggle" class="mt-1 rounded-xl border border-black/10 bg-white/70 px-4 py-3 text-left dark:border-white/10 dark:bg-white/5 transition-colors" type="button">
+          <i class="fa-solid fa-circle-half-stroke mr-2 text-honey"></i> Toggle Theme
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden px-5 pb-20 pt-32 lg:px-8 lg:pb-28 lg:pt-44">
+      <div class="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
+
+        <!-- Left: copy -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white/80 px-4 py-2 text-xs font-black text-neutral-700 shadow-sm dark:border-gold/25 dark:bg-gold/8 dark:text-gold">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-gold"></span>
+            </span>
+            Available for new projects — Lagos, Nigeria
+          </div>
+
+          <h1 class="mt-6 max-w-4xl text-[3.1rem] font-black leading-[.9] tracking-[-.07em] text-neutral-950 dark:text-white sm:text-6xl lg:text-7xl">
+            Full-stack engineering with <span class="text-stroke">precision</span> and purpose.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-7 text-neutral-600 dark:text-neutral-400">
+            <strong class="font-black text-neutral-950 dark:text-white">Emmanuel Nwamadi</strong> — Full-Stack Developer specialising in scalable web applications, real-time platforms, REST APIs, mobile apps, and production-ready systems.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#projects" class="btn-primary">
+              View Projects <i class="fa-solid fa-arrow-right ml-1.5 text-sm"></i>
+            </a>
+            <a href="mailto:sweetnamebbyboy@gmail.com" class="btn-secondary">
+              <i class="fa-regular fa-envelope mr-2 text-sm"></i> Get in Touch
+            </a>
+          </div>
+
+          <div class="mt-9 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="metric-card"><span class="counter" data-target="18">0</span><small>Projects Built</small></div>
+            <div class="metric-card"><span class="counter" data-target="6">0</span><small>Tech Categories</small></div>
+            <div class="metric-card"><span class="counter" data-target="16">0</span><small>Core Skills</small></div>
+            <div class="metric-card"><span class="counter" data-target="100">0</span><small>Quality Focus</small></div>
+          </div>
+        </div>
+
+        <!-- Right: profile photo -->
+        <div class="flex flex-col items-center gap-4 reveal lg:items-end">
+          <div class="animate-floaty self-end mr-4 lg:mr-0">
+            <span class="available-badge">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-black opacity-50"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-black"></span>
+              </span>
+              Open to Work
+            </span>
+          </div>
+
+          <div class="profile-frame w-full">
+            <img
+              src="assets/images/emmanuel.jpg"
+              alt="Emmanuel Nwamadi — Full-Stack Engineer"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="profile-overlay">
+              <span class="profile-name">Emmanuel Nwamadi</span>
+              <span class="profile-role">Full-Stack Engineer</span>
+            </div>
+          </div>
+
+          <div class="capability-strip w-full max-w-[380px]">
+            <div class="capability"><i class="fa-solid fa-layer-group"></i><span>Full-Stack Builds</span></div>
+            <div class="capability"><i class="fa-solid fa-bolt"></i><span>Fast REST APIs</span></div>
+            <div class="capability"><i class="fa-solid fa-mobile-screen"></i><span>Mobile Apps</span></div>
+            <div class="capability"><i class="fa-solid fa-shield-halved"></i><span>Secure Auth</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.72fr_1.28fr]">
+        <div class="reveal">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">A practical engineer for real-world products.</h2>
+          <p class="mt-5 leading-7 text-neutral-600 dark:text-neutral-400">
+            Focused on building software that solves genuine problems — not just prototypes, but systems architected to scale and easy to maintain.
+          </p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <article class="content-card reveal">
+            <i class="fa-solid fa-compass-drafting card-icon"></i>
+            <h3>Product Thinking</h3>
+            <p>Turns rough requirements into structured systems — dashboards, APIs, databases, and responsive interfaces — built to ship.</p>
+          </article>
+          <article class="content-card reveal">
+            <i class="fa-solid fa-plug-circle-bolt card-icon"></i>
+            <h3>API & Integration Focus</h3>
+            <p>Experienced with REST APIs, authentication flows, cloud features, payment logic, notifications, and admin-ready systems.</p>
+          </article>
+          <article class="content-card reveal md:col-span-2">
+            <i class="fa-solid fa-rocket card-icon"></i>
+            <h3>What he builds best</h3>
+            <p>Business platforms, real-time chat systems, e-commerce products, mobile applications, AI-assisted tools, dashboards, and scalable data-driven systems — built with clean, maintainable architecture from day one.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="stack" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="reveal">
+            <p class="eyebrow">Tech Stack</p>
+            <h2 class="section-title max-w-2xl">Tools behind every build.</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 reveal" id="skillFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" data-filter="backend">Backend</button>
+            <button class="filter-btn" data-filter="mobile">Mobile</button>
+            <button class="filter-btn" data-filter="database">Database</button>
+            <button class="filter-btn" data-filter="tools">Tools</button>
+          </div>
+        </div>
+        <div id="skillsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 grid gap-6 lg:grid-cols-[1fr_.8fr] lg:items-end">
+          <div class="reveal">
+            <p class="eyebrow">Project Vault</p>
+            <h2 class="section-title max-w-3xl">18 production-quality concepts across web, mobile, AI, and commerce.</h2>
+          </div>
+          <div class="project-controls reveal">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+              <input id="projectSearch" type="search" placeholder="Search projects, tech, category…" />
+            </div>
+            <select id="projectFilter" aria-label="Filter projects">
+              <option value="all">All categories</option>
+              <option value="business">Business Systems</option>
+              <option value="communication">Communication</option>
+              <option value="ecommerce">E-Commerce</option>
+              <option value="mobile">Mobile Apps</option>
+              <option value="ai">AI Tools</option>
+              <option value="dashboard">Dashboards</option>
+            </select>
+          </div>
+        </div>
+        <div id="projectsGrid" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 reveal">
+          <p class="eyebrow">How It Works</p>
+          <h2 class="section-title max-w-2xl">A structured process, every time.</h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <article class="process-card reveal">
+            <span>01</span>
+            <h3>Understand</h3>
+            <p>Clarify the users, business goals, feature scope, data requirements, and technical constraints before writing any code.</p>
+          </article>
+          <article class="process-card reveal">
+            <span>02</span>
+            <h3>Architect</h3>
+            <p>Plan the API structure, database schema, auth flow, component hierarchy, and deployment strategy up front.</p>
+          </article>
+          <article class="process-card reveal">
+            <span>03</span>
+            <h3>Build & Ship</h3>
+            <p>Develop the UI, backend services, mobile flows, real-time events, and integrations — clean code throughout.</p>
+          </article>
+          <article class="process-card reveal">
+            <span>04</span>
+            <h3>Refine</h3>
+            <p>Debug edge cases, tune performance, sharpen UX, and deliver a product that is genuinely ready for real users.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-neutral-950 p-8 text-white shadow-[0_20px_80px_rgba(0,0,0,.25)] dark:border-gold/20 dark:bg-gradient-to-br dark:from-[#141008] dark:to-[#080808] md:p-12 reveal">
+        <div class="grid gap-10 lg:grid-cols-[.92fr_1.08fr] lg:items-center">
+          <div>
+            <p class="eyebrow text-gold">Experience</p>
+            <h2 class="text-4xl font-black tracking-[-.05em] leading-tight md:text-5xl">Freelance<br/>Full-Stack Developer</h2>
+            <p class="mt-5 leading-7 text-neutral-400 text-sm">
+              Independently delivering client products across business applications, real-time communication systems, e-commerce platforms, REST APIs, admin dashboards, authentication systems, database architecture, and mobile application builds.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="text-xs font-black uppercase tracking-[.14em] text-neutral-500 border border-neutral-800 rounded-full px-3 py-1.5">Remote / Freelance</span>
+              <span class="text-xs font-black uppercase tracking-[.14em] text-neutral-500 border border-neutral-800 rounded-full px-3 py-1.5">Lagos, Nigeria</span>
+              <span class="text-xs font-black uppercase tracking-[.14em] text-gold border border-gold/25 rounded-full px-3 py-1.5">Open to Opportunities</span>
+            </div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="experience-pill"><i class="fa-solid fa-check text-sm"></i> API Design & Integration</div>
+            <div class="experience-pill"><i class="fa-solid fa-check text-sm"></i> Authentication Systems</div>
+            <div class="experience-pill"><i class="fa-solid fa-check text-sm"></i> Real-Time Features</div>
+            <div class="experience-pill"><i class="fa-solid fa-check text-sm"></i> Responsive Dashboards</div>
+            <div class="experience-pill"><i class="fa-solid fa-check text-sm"></i> Database Architecture</div>
+            <div class="experience-pill"><i class="fa-solid fa-check text-sm"></i> Mobile App Development</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="px-5 py-24 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-start">
+        <div class="reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title max-w-sm">Let's build something great together.</h2>
+          <p class="mt-5 max-w-sm leading-7 text-neutral-600 dark:text-neutral-400 text-sm">
+            Available for full-stack development, frontend engineering, API builds, mobile integration, and MVP projects. Reach out and let's talk.
+          </p>
+          <div class="mt-8 space-y-3.5">
+            <a class="contact-line" href="mailto:sweetnamebbyboy@gmail.com">
+              <i class="fa-regular fa-envelope"></i>
+              sweetnamebbyboy@gmail.com
+            </a>
+            <a class="contact-line" href="tel:+2349031437473">
+              <i class="fa-solid fa-phone"></i>
+              +234 903 143 7473
+            </a>
+            <span class="contact-line">
+              <i class="fa-solid fa-location-dot"></i>
+              Lagos, Nigeria
+            </span>
+          </div>
+        </div>
+
+        <form class="contact-card reveal" onsubmit="return false;">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label>Name<input type="text" placeholder="Your name" /></label>
+            <label>Email<input type="email" placeholder="you@example.com" /></label>
+          </div>
+          <label>Project Type<input type="text" placeholder="API, web app, dashboard, mobile…" /></label>
+          <label>Message<textarea rows="5" placeholder="Tell Emmanuel what you'd like to build…"></textarea></label>
+          <button id="copyEmailBtn" class="btn-primary w-full justify-center" type="button">
+            <i class="fa-regular fa-copy mr-2"></i> Copy Email Address
+          </button>
+          <p id="copyStatus" class="hidden text-center text-sm font-bold text-gold">Email copied to clipboard.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-black/8 px-5 py-8 dark:border-white/8 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs font-semibold text-neutral-500 md:flex-row md:items-center">
+      <p>© <span id="year"></span> Emmanuel Nwamadi — Full-Stack Engineer, Lagos.</p>
+      <a href="#top" class="font-black text-neutral-950 hover:text-honey dark:text-white dark:hover:text-gold transition-colors">
+        Back to top <i class="fa-solid fa-arrow-up ml-1 text-xs"></i>
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
